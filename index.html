@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0B0B" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.svg" />
+    <title>Pro Kickboxing Home Training</title>
+  </head>
+  <body class="bg-page text-textPrimary">
+    <div id="root"></div>
+    <div id="app-warning" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-page px-6 text-center text-sm text-white">
+      <div class="rounded-[2rem] border border-white/10 bg-surface/90 p-8 shadow-soft max-w-2xl">
+        <h1 class="text-2xl font-semibold text-white">App setup required</h1>
+        <p class="mt-4 text-textSecondary">
+          This project is built with Vite and TypeScript. Open the app using the development server instead of loading the file directly.
+        </p>
+        <pre class="mt-4 rounded-3xl bg-black/70 p-4 text-left text-xs text-textSecondary">
+npm install
+npm run dev
+</pre>
+        <p class="mt-4 text-textSecondary">If you see a blank screen or module load error, do not use <code>file://</code>. Serve the app using Vite or a static server.</p>
+      </div>
+    </div>
+    <script>
+      const warning = document.getElementById('app-warning');
+      const showWarning = location.protocol === 'file:';
+      if (showWarning && warning) {
+        warning.classList.remove('hidden');
+      }
+      window.addEventListener('error', () => {
+        if (warning) warning.classList.remove('hidden');
+      });
+    </script>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
